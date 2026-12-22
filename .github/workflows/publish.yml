@@ -1,0 +1,41 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - run: npm install --global npm@11.15.0 yarn@1.22.22
+      - run: yarn install --frozen-lockfile
+
+      - name: Verify tag matches package version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          node -e '
+            const version = require("./package.json").version;
+            if (!/^\d+\.\d+\.\d+$/.test(version) ||
+                process.env.RELEASE_TAG !== `v${version}`) {
+              throw new Error(`Invalid or mismatched release: ${process.env.RELEASE_TAG}, package version ${version}`);
+            }
+          '
+
+      - run: npm test
+      - run: npm stage publish
