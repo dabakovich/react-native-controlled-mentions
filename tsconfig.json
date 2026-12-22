@@ -20,6 +20,8 @@
 
     "esModuleInterop": true,
 
+    "importHelpers": true,
+
     "allowSyntheticDefaultImports": true,
 
     "typeRoots": [
