@@ -30,6 +30,7 @@
     "@types/diff": "4.0.2",
     "@types/jest": "26.0.19",
     "@types/react-native": "0.66.18",
+    "@types/react-test-renderer": "17.0.1",
     "@typescript-eslint/eslint-plugin": "5.19.0",
     "@typescript-eslint/parser": "5.19.0",
     "eslint": "8.13.0",
@@ -37,6 +38,8 @@
     "jest": "26.6.3",
     "prettier": "2.6.2",
     "prettier-eslint": "13.0.0",
+    "react": "17.0.2",
+    "react-test-renderer": "17.0.2",
     "ts-jest": "26.4.4",
     "tsc-alias": "1.6.6",
     "typescript": "4.6.3"
@@ -53,6 +56,9 @@
   },
   "jest": {
     "preset": "ts-jest",
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "moduleNameMapper": {
+      "^@mention-utils$": "<rootDir>/src/utils"
+    }
   }
 }
