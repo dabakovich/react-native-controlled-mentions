@@ -12,6 +12,7 @@
   "scripts": {
     "prepare": "tsc && tsc-alias",
     "build": "tsc && tsc-alias",
+    "pretest": "npm run build",
     "test": "jest",
     "changelog": "github_changelog_generator -u dabakovich -p react-native-controlled-mentions"
   },

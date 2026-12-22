@@ -276,6 +276,7 @@ test('getting correct mention part type keywords', () => {
         end: 0,
       },
       triggersConfig,
+      // eslint-disable-next-line @typescript-eslint/no-empty-function
       () => {},
     ),
   ).toEqual(getExpectingResultForKeyword(undefined));
